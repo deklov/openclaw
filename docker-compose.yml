@@ -11,11 +11,14 @@ services:
     volumes:
       - ${OPENCLAW_CONFIG_DIR}:/home/node/.openclaw
       - ${OPENCLAW_WORKSPACE_DIR}:/home/node/.openclaw/workspace
+    network_mode: host
     ports:
       - "${OPENCLAW_GATEWAY_PORT:-18789}:18789"
       - "${OPENCLAW_BRIDGE_PORT:-18790}:18790"
     init: true
     restart: unless-stopped
+    depends_on:
+      - signal-cli
     command:
       [
         "node",
@@ -44,3 +47,15 @@ services:
     tty: true
     init: true
     entrypoint: ["node", "dist/index.js"]
+
+  signal-cli:
+    image: signal-cli:latest
+    restart: unless-stopped
+    command: ["daemon", "--http=0.0.0.0:8080"]
+    network_mode: host
+    volumes:
+      - signal-cli-data:/var/lib/signal-cli
+
+volumes:
+  signal-cli-data:
+    name: signal-cli_signal-cli-data
