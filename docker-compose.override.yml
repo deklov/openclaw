@@ -5,13 +5,24 @@ services:
     depends_on:
       - signal-cli
 
+  openclaw-cli:
+    networks:
+      - openclaw-net
+
   signal-cli:
     image: signal-cli:latest
     restart: unless-stopped
-    network_mode: host
+    ports:
+      - "8080:8080"
+    networks:
+      - openclaw-net
     command: ["daemon", "--http=0.0.0.0:8080"]
     volumes:
       - signal-cli-data:/var/lib/signal-cli
+
+networks:
+  openclaw-net:
+    driver: bridge
 
 volumes:
   signal-cli-data:
