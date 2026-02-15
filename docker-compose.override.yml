@@ -1,6 +1,7 @@
 services:
   openclaw-gateway:
     network_mode: host
+    restart: unless-stopped
     ports: []  # Clear ports - ignored in host mode
     depends_on:
       - signal-cli
