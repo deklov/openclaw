@@ -1,0 +1,18 @@
+services:
+  openclaw-gateway:
+    network_mode: host
+    ports: []  # Clear ports - ignored in host mode
+    depends_on:
+      - signal-cli
+
+  signal-cli:
+    image: signal-cli:latest
+    restart: unless-stopped
+    network_mode: host
+    command: ["daemon", "--http=0.0.0.0:8080"]
+    volumes:
+      - signal-cli-data:/var/lib/signal-cli
+
+volumes:
+  signal-cli-data:
+    name: signal-cli_signal-cli-data
